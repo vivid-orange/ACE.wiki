@@ -10,6 +10,8 @@ The app's interface has been designed to be as simple and user-friendly as possi
 ## Inputs
 The column design is designed according to the inputs specified by the user. Inputs have been grouped into different categories.
 
+![Inputs](https://github.com/MagmaWorks/ACE/blob/develop/Wiki%20resources/Inputs.png)
+
 ### Geometry
 Different column cross section geometries can be designed in ACE, from the most common rectangular cross section to L-shaped or T-shaped cross-sections. Custom-shape option enables you to define more complex shapes by playing with 10 parameters. Rebar positions are automatically set depending on the selected cross section shape.
 
@@ -35,6 +37,8 @@ The "Design" category gathers different parameters like the number of rebars men
 ## Outputs
 The ouput panels gives the user visual description of the column layout and detailed analysis of its performance under the load applied.
 
+![Outputs](https://github.com/MagmaWorks/ACE/blob/develop/Wiki%20resources/Outputs.png)
+
 ### Column layout
 The first top left panel displays the column and rebar layout. If you are using the Isotherm 500, Zone method or Advanced method for fire design, clicking on the fire at the top right of the panel will display the temperature profiles used for the fire design.
 
@@ -43,6 +47,8 @@ The bottom left panel shows all the calcs performed by the app. The calc details
 
 ### 3D interaction diagram
 The top right panel displays the 3D interaction diagram of the column. This diagram makes the assessment of the column capacity and utilisation visual and explicit. The diagram axis are the axial load N (the vertical axis) and the two moments Mx and My (the two horizontal axis). The diagram computation is based on the paper _"Jérémy Bleyer, Patrick de Buhan. Yield surface approximation for lower and upper bound yield design of 3d composite frame structures. Computers and Structures, Elsevier, 2013"_ that can be found [here](https://www.researchgate.net/publication/258049118_Yield_surface_approximation_for_lower_and_upper_bound_yield_design_of_3D_composite_frame_structures).
+
+![3DInteractionDiagram](https://github.com/MagmaWorks/ACE/blob/develop/Wiki%20resources/3D%20interaction%20diagram.png)
 
 The interaction diagram is very simple to understand. If the selected load - represented by a blue bullet in the graphics - is within the surface of the interaction diagram it means that the column can sustain the applied load. On the contrary if the load lies outside the surface, then the column will collapse under the load applied.
 
@@ -82,7 +88,7 @@ You can find all the details of those calculations in the calc panel.
 ## Capacity check
 The capacity check is performed by calculated the 3D interaction diagram of the column cross section - see section "3D interaction diagram" above. If you are more comfortable with 2D interaction diagrams, the 3 interaction diagrams N-Mx, N-My and Mx-My can be displayed too. There are actually the 3 plans parallel to the plans Oxy, Oxz and Oyz and passing through the selected load point.
 
-
+![2DInteractionDiagram](https://github.com/MagmaWorks/ACE/blob/develop/Wiki%20resources/2D%20interaction%20diagram.PNG)
 
 # Fire design
 Fire design is based on EN 1992-1-2. The fire design of columns is usually based on the tables provided in the code. However, other methods - called simplified methods - are suggested for a more accurate estimation of columns capacity under fire condition. ACE integrates the classic table, the two simplified methods and an advanced method developed based on the calculation of the interaction diagram of the column under fire conditions.
@@ -116,7 +122,9 @@ As the isotherm 500 and the zone method, the advanced method uses the temperatur
 ## Comparison of the methods
 Graphs presented here below show the minimum LY dimension for a given LX dimension for fire resistance requirements of 120 minutes. First figure exposes curves for the 4 methods for increasing axial dead load and no moment is applied. In second figure, axial load is constant but moment Mx is taking increasing values.
 
+![FireComparison1](https://github.com/MagmaWorks/ACE/blob/develop/Wiki%20resources/FireInfo1.png)
 
+![FireComparison2](https://github.com/MagmaWorks/ACE/blob/develop/Wiki%20resources/FireInfo2.png)
 
 # Design optimisation
 
