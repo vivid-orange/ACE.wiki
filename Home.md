@@ -96,6 +96,10 @@ Fire design is based on EN 1992-1-2. The fire design of columns is usually based
 ## Temperature curve and temperature profiles
 The temperature curve defines the variation of temperature according to time. The temperature curve is needed for the simplified and advanced methods where the calculation of the temperature profiles in the column section is necessary. The calculation of the temperature profiles are done by solving the [heat equation](https://en.wikipedia.org/wiki/Heat_equation). When tables are used, the temperature curve doesn't need to be specified.
 
+Here below is an example of temperature profiles calculated for an L-shaped cross section.
+
+![TemperatureProfiles](https://github.com/MagmaWorks/ACE/blob/develop/Wiki%20resources/TemperatureProfiles.PNG)
+
 The eurocode provides 3 different temperature curves (Section 3.2 EN 1991-1-2). The most commonly used and recommended curve is the standard temperature curve which is used internationally. The external curve must be used for external fires but shouldn't be used unless explicitly mentioned. The hydrocarbon curve can be used for columns located in car parks where typical fires show faster increase in temperature.
 
 ## Load combinations
@@ -118,6 +122,8 @@ It is important to note that the 500C isotherm methods is more suitable for beam
 
 ### Advanced method
 As the isotherm 500 and the zone method, the advanced method uses the temperature profiles of the column under fire. The temperatures contours enable the calculation of the damaged properties for each "temperature layer". The 3D interaction diagram of the damaged section is then calculated. This interaction diagram is displayed in green in the 3D view. To satisfy fire design the fire load must stand within the fire interaction diagram. 
+
+![FireInteractionDiagram](https://github.com/MagmaWorks/ACE/blob/develop/Wiki%20resources/FireInteractionDiagram.png)
 
 ## Comparison of the methods
 Graphs presented here below show the minimum LY dimension for a given LX dimension for fire resistance requirements of 120 minutes. First figure exposes curves for the 4 methods for increasing axial dead load and no moment is applied. In second figure, axial load is constant but moment Mx is taking increasing values.
