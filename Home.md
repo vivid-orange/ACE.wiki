@@ -80,23 +80,43 @@ Most of the checks performed in the app - actually all the checks except the cap
 You can find all the details of those calculations in the calc panel.
 
 ## Capacity check
-The capacity check is performed by calculation the 3D interaction diagram of the column cross section - see section "3D interaction diagram" above. 
+The capacity check is performed by calculated the 3D interaction diagram of the column cross section - see section "3D interaction diagram" above. If you are more comfortable with 2D interaction diagrams, the 3 interaction diagrams N-Mx, N-My and Mx-My can be displayed too. There are actually the 3 plans parallel to the plans Oxy, Oxz and Oyz and passing through the selected load point.
+
+
 
 # Fire design
+Fire design is based on EN 1992-1-2. The fire design of columns is usually based on the tables provided in the code. However, other methods - called simplified methods - are suggested for a more accurate estimation of columns capacity under fire condition. ACE integrates the classic table, the two simplified methods and an advanced method developed based on the calculation of the interaction diagram of the column under fire conditions.
 
 ## Temperature curve and temperature profiles
+The temperature curve defines the variation of temperature according to time. The temperature curve is needed for the simplified and advanced methods where the calculation of the temperature profiles in the column section is necessary. The calculation of the temperature profiles are done by solving the [heat equation](https://en.wikipedia.org/wiki/Heat_equation). When tables are used, the temperature curve doesn't need to be specified.
+
+The eurocode provides 3 different temperature curves (Section 3.2 EN 1991-1-2). The most commonly used and recommended curve is the standard temperature curve which is used internationally. The external curve must be used for external fires but shouldn't be used unless explicitly mentioned. The hydrocarbon curve can be used for columns located in car parks where typical fires show faster increase in temperature.
 
 ## Load combinations
+The common method for defining the fire load case is to multiply the considered design load case by a factor 0.7 giving then the fire design load case. However, the Eurocodes allows to define dedicated fire load case. In section 2.4.2 in EN 1992-1-2 is defined the reduction factor for the fire situation. This factor is the ratio between design load values and fire design load values. It is defined as the ratio between the load case DL+SDL+0.5LL and the ULS load combination. Assuming that the ULS combination is the load combination used for the design of the column, the fire load combination is therefore DL + SDL + 0.5LL. This load combination is usually less conservative than 0.7*ULS.
 
 ## Methods
+The 4 following methods are proposed in the Column Design app: 
+* The Table method (Table 5.2a in EN 1992-1-2)
+* The 500C isotherm method (ANNEX B.1 in EN 1992-1-2)
+* The zone method (ANNEX B.2 in EN 1992-1-2)
+* The Advanced method (Magma Works method based on the computation of the interaction diagram of the damaged column. Advanced methods must satisfy Section 4.3 in EN 1992-1-2.)
 
 ### Table method
+The table method is based on the table 5.2a in the  Eurocode EN1992-1-2. This table provides the minimum thickness and the concrete cover needed for a given fire resistance and for a given ratio between fire axial load and axial load resistance (called &#956;). This method, although very easy and straightforward, has two main drawbacks. First, it is a discrete method, meaning that it provides results for only 3 different possible values of &#956;. The method can therefore only yield conservative results (since associated with a bigger &#956; value than the actual one). Then, this method is only based on the axial load and does not consider moments. The combination of those two observations makes the method sometimes too conservative, sometimes too unconservative. Following methods mitigate those problems by providing systematic solutions considering axial loads and moments.
 
-### Isotherm 500
+### Isotherm 500 and Zone Methods
+The 500C isotherm and zone methods are methods suggested by the Eurocode. In both methods a certain thickness is calculated and the column section is reduced by this thickness on its exposed edges. The resulting section is assumed to keep the same properties and is then used to calculate the resistance of the column under fire conditions.
 
-### Zone method
+It is important to note that the 500C isotherm methods is more suitable for beam designs than column designs. This implies that the design of the column based on the 500C isotherm method might overestimate the actual resistance of the column.
 
 ### Advanced method
+As the isotherm 500 and the zone method, the advanced method uses the temperature profiles of the column under fire. The temperatures contours enable the calculation of the damaged properties for each "temperature layer". The 3D interaction diagram of the damaged section is then calculated. This interaction diagram is displayed in green in the 3D view. To satisfy fire design the fire load must stand within the fire interaction diagram. 
+
+## Comparison of the methods
+Graphs presented here below show the minimum LY dimension for a given LX dimension for fire resistance requirements of 120 minutes. First figure exposes curves for the 4 methods for increasing axial dead load and no moment is applied. In second figure, axial load is constant but moment Mx is taking increasing values.
+
+
 
 # Design optimisation
 
