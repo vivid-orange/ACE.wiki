@@ -60,8 +60,10 @@ The panel on the right gives quick summary of the checks performed. Some data re
 
 Four utilisation ratios are given. The first 3 are according to a force - N, Mx or My - and are the ratio between the current force value and the max allowable value when the two other forces are fixed. for example, considering a set (N,Mx,My), the axial load utilisation is N/Nmax where (Nmax, Mx,My) is on the surface of the interaction diagram. The fourth value is a "radial utilisation ratio" : considering the semi-infinite line starting at the point (0,0,0) and passing through the load position (N,Mx,My), this line intersects the surface at a point (Nmax, Mxmax, Mymax). The utilisation is the ratio between L and Lmax where L = dist((0,0,0),(N,Mx,My)) and Lmax = dist((0,0,0),(Nmax,Mxmax,Mymax)). This utilisation ratio gives less information about the non-used capacity of the column but has the advantage of being quicker to interpret than 3 different values.
 
+Note that when no utilisation ratio can be calculated - e.g. when the semi-infinite line described above never intersects with the interaction diagram - then the value -1% is displayed.
+
 ## Etabs to ACE
-Magma works developed a plugin to connect ETABS with ACE. This plugin - available in Magma Works Github - enables you to import directly your columns in the ACE interface. The plugin imports the column geometry, loads and position. The biggest strength of this plugin is to enable you to import as many load combinations as you need and avoids you the problem of finding which load combination is the worst for the column: import them all and optimise your column according to all its associated load combinations. See the section "Optimisation" for more details.
+Magma works developed a plugin to connect ETABS with ACE. This plugin - available in Magma Works Github - enables you to import directly your columns in the ACE interface. The plugin imports the column geometry, loads and position. The biggest strength of this plugin is to enable you to import as many load combinations as you need and avoids you the problem of finding which load combination is the worst for the column: import them all and optimise your column according to all its associated load combinations - see the section "Optimisation" for more details.
 
 ## Reports
 The column design output can be exported in different format:
@@ -121,7 +123,7 @@ The 500C isotherm and zone methods are methods suggested by the Eurocode. In bot
 It is important to note that the 500C isotherm methods is more suitable for beam designs than column designs. This implies that the design of the column based on the 500C isotherm method might overestimate the actual resistance of the column.
 
 ### Advanced method
-As the isotherm 500 and the zone method, the advanced method uses the temperature profiles of the column under fire. The temperatures contours enable the calculation of the damaged properties for each "temperature layer". The 3D interaction diagram of the damaged section is then calculated. This interaction diagram is displayed in green in the 3D view. To satisfy fire design the fire load must stand within the fire interaction diagram. 
+As the isotherm 500 and the zone method, the advanced method uses the temperature profiles of the column under fire. The temperatures contours enable the calculation of the damaged properties for each "temperature layer". The 3D interaction diagram of the damaged section is then calculated. This interaction diagram is displayed in green in the 3D view. To satisfy fire design the fire load must stand within the fire interaction diagram (ID stands for Interaction Diagram on the picture below).
 
 ![FireInteractionDiagram](https://github.com/MagmaWorks/ACE/blob/develop/Wiki%20resources/FireInteractionDiagram.png)
 
@@ -133,7 +135,60 @@ Graphs presented here below show the minimum LY dimension for a given LX dimensi
 ![FireComparison2](https://github.com/MagmaWorks/ACE/blob/develop/Wiki%20resources/FireInfo2.png)
 
 # Design optimisation
+ACE enables automated optimisation of your column designs. You can manually improve your design by testing different configurations but you still have a chance to miss a better design because of the huge number of possible parameter combinations.
+
+Two different optimisation processes are provided in ACE:
+a single design opimisation that enables you to optimise one column design based on the range of values parameters can take.
+a "batch optimisation" that optimises all the columns of your project by creating design clusters and limiting the total number of different designs. It thus combines optimisation objectives and constructibility constraints.
+
+Optimisation algorithms are only available for rectangular and circular columns.
 
 ## Single design optimisation
+
+### Step by step process
+Single design optimisation helps you to find the best column design able to sustain the load applied on it. The optimisation process could be summarized in the following steps:
+1. Select which parameters you want to include in the optimisation process and which parameters you want to keep unchanged. If you don't add a parameter to the optimisation process it will keep the value of your current design.
+2. Define the domain of values in which the optimised parameters are allowed to evolve in. The definition of the domain consists in the definition of a minimum value and a maximum value. If you include the dimensions LX and LY in your optimisation, you also need to define an increment in addition to a mininum and maximum value. This means the possible values the parameters can take will be the minimum value plus an integer times the increment.
+3. Set the optimisation parameters - see "The simulated annealing" section
+4. Choose the objectives driving the optimisation : each desing is assigned a score which depends on the chosen driver. If you set carbon only as the driver, designs will be compared based on their carbon performance and if you choose cost they will be compared based on their cost estimate. If both drivers are selected you can assign a weigh to each driver to give more or less importance to each driver in the designs' score.
+5. Select the fire method you want to use for the optimisation. As shown in the "Fire design" section, the table method is very quick to compute but often too conservative. If you want to reach leaner designs you can add one or more of the advanced methods. They will slow down the computing but will improve the designs.
+3. You then just need to run the optimisation !
+
+### The simulated annealing
+The algorithm used to optimise the column design is called "simulated annealing". This name comes from the "annealing" technique used in metallurgy where a metal is melted, cooled and then melted again. Hopefully this will make more sense after those couple of lines of explanation...
+
+Simulated annealing is a probabilistic - and not deterministic - technique to find the global optimum of a fonction. What probabilistic means is that you can not be 100% sure that the result the algorithm will output will be the real global optimum. Though by increasing the number of iterations or setting correctly the algorithm parameters you can increase your chances to reach the real global optimum.
+
+Starting from an initial configuration, the algorithm moves randomly to a slightly different configuration - all parameters are changed using a Gauss distribution. If the new configuration is better it replaces the current solution. This way, the algorithm moves from better to better solutions. However, it also has the possibility to move to a configuration that is not better based on a probability that depends on a variable T called temperature. This variable T decreases as the algorithm progresses, and the probability to jump to a solution that is not better tends to 0. 
+
+Why does it need to jump to a configuration that is worse than the current one ? This is simply to avoid converging to a local optimum and miss the global optimum. Indeed, if the algorithm is "stuck" around a local optimum, it needs to be able to "jump out" of this optimum to be able reach the global optimum. This temperature variable explains the parallel with the annealing process: assuming the optimum is a minimum, the algorithm moves "down" - like a metal cooling down - but still has the possibility to go up - like a metal melted again - before going down again and hopefully converging to the global minimum.
+
+For more detailed - and surely clearer - explanations, click [here](https://en.wikipedia.org/wiki/Simulated_annealing).
+
+### The optimisation interface
+After clicking on the "Single optimisation" button - the big blue brain! - the following window pops up. As explained previously, you just need to select the parameters you want to include in the optimisation, enter min and max value, set the parameters of the algorithm, select the driver(s), the fire methods and click "Design"!
+
+![https://github.com/MagmaWorks/ACE/blob/develop/Wiki%20resources/SingleOptiParameters.PNG](SingleOptimisationParameters)
+
+### An example
+Let's consider the column displayed in the picture below.
+![SingleOpti1](https://github.com/MagmaWorks/ACE/blob/develop/Wiki%20resources/SingleOpti1.png)
+The current design does not satisfy the capacity and fire design checks. As a consequence the utilisation values are not within the 0% - 100% range. We are going to proceed to an optimisation of the design.
+
+After setting all the parameters as explained above, we hit the design button. The following window will then show:
+
+![SingleOpti2](https://github.com/MagmaWorks/ACE/blob/develop/Wiki%20resources/SingleOpti2.png)
+
+This window will give you all the info you need to understand the evolution of the algorithm. In the left panel, you can find the initial design - before the optimisation - and the current best design after N iterations. The score of the current design and the best design found are displayed. Those scores are normalized to the score of the initial design - meaning that the initial design score is 1. You could then think that a better design will necessarily have a score lower than 1. That would actually be true only if the initial design was already satisfying all the checks. In our case, we need a bigger and probably more reinforced column to check capacity and fire design.
+
+Note that the score of a column design is multiplied by 10 per check that is not satisfied. It explains why you can easily have scores higher than 1000.
+
+Once the optimisation is done, you have 2 choices:
+1. * You are happy with the optimised design suggested, you hit "Accept" and your column design will be updated accordingly !
+2. * You are not satisfied by the optimised design, you hit "Keep existing", the window shuts and you are design is kepts unchanged
+
+You can repeat the optimisation process as many times as needed. As mentioned before, the algorithm used is probabilistic so it is not unlikely that running the optimisation a second time with the same parameters can provide a better design than the first run!
+
+
 
 ## Batch optimisation
