@@ -242,7 +242,8 @@ You might want to export a summary of all the column designs. To do so you can h
 Here are a couple of ideas to make the app even better:
 * Adapt all features to non-rectangular shapes - some outstanding features to adapt like ETABS import, word report, optimisation, etc.
 * Add Pause/Resume/Stop buttons to the optimiser !
-* When no design is found, the design is not updated. However it could be that the design could not be found because one or a couple of columns being a lot more loaded than the other columns. A good improvement would be to be able to determine how columns would need to be removed from the cluster to be able to fit a design with the slightly reduced cluster. The removed columns, once identified, could be either assigned a bigger cross-section or let for manual design.
+* When no design is found by the optimiser, the design is not updated. However it could be that the design could not be found because one or a couple of columns being a lot more loaded than the other columns. A good improvement would be to be able to determine how columns would need to be removed from the cluster to be able to fit a design with the slightly reduced cluster. The removed columns, once identified, could be either assigned a bigger cross-section or let for manual design.
+* Investigate and compare different clustering techniques: KMeans groups loads based on the L2-distance in the normalised 3D space N-Mx-My but moments appear to be a lot more constraining than the axial load. Maybe other techniques could lead to more adapted clusters. Idea: clustering based on "radial" distance or weighting of the axis to break the equal weight of the 3 coordinates in the calculation of the L2-distance.
 * Accidental design
 * Export 3D rebar detailing - e.g. in Revit compatible format
 * Find a logo !
