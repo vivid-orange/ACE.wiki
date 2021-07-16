@@ -237,11 +237,14 @@ You might want to export a summary of all the column designs. To do so you can h
 2. the design parameters of the cluster columns and the list of the columns they contains - 26 lines in the above example
 3. the 3D position of every column
 
-# Ideas for improvements
+# Ideas for improvement
 
-## Batch optimisation
-Here are a couple of ideas to make the batch optimisation an even better feature:
-*Add Pause/Resume/Stop buttons to the optimiser !
-*When no design is found, the design is not updated. However it could be that the design could not be found because one or a couple of columns being a lot more loaded than the other columns. A good improvement would be to be able to determine how columns would need to be removed from the cluster to be able to fit a design with the slightly reduced cluster. The removed columns, once identified, could be either assigned a bigger cross-section or let for manual design
+Here are a couple of ideas to make the app even better:
+* Adapt all features to non-rectangular shapes - some outstanding features to adapt like ETABS import, word report, optimisation, etc.
+* Add Pause/Resume/Stop buttons to the optimiser !
+* When no design is found, the design is not updated. However it could be that the design could not be found because one or a couple of columns being a lot more loaded than the other columns. A good improvement would be to be able to determine how columns would need to be removed from the cluster to be able to fit a design with the slightly reduced cluster. The removed columns, once identified, could be either assigned a bigger cross-section or let for manual design.
+* Accidental design
+* Export 3D rebar detailing - e.g. in Revit compatible format
+* Find a logo !
 
 
