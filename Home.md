@@ -184,11 +184,57 @@ This window will give you all the info you need to understand the evolution of t
 Note that the score of a column design is multiplied by 10 per check that is not satisfied. It explains why you can easily have scores higher than 1000.
 
 Once the optimisation is done, you have 2 choices:
-1. * You are happy with the optimised design suggested, you hit "Accept" and your column design will be updated accordingly !
-2. * You are not satisfied by the optimised design, you hit "Keep existing", the window shuts and you are design is kepts unchanged
+1. You are happy with the optimised design suggested, you hit "Accept" and your column design will be updated accordingly !
+2. You are not satisfied by the optimised design, you hit "Keep existing", the window shuts and you are design is kepts unchanged
 
 You can repeat the optimisation process as many times as needed. As mentioned before, the algorithm used is probabilistic so it is not unlikely that running the optimisation a second time with the same parameters can provide a better design than the first run!
 
-
-
 ## Batch optimisation
+
+### How columns are designed in a structure
+Unless a structure have a very limited number of columns, it is very unlikely that a structural engineer will design every single column individually. The usual procedure is to group them based on their position, their geometry and the load they are supporting, find the most constraining load in each group and finally design according to this load and apply the design to all the other columns of the group. 
+
+The grouping of columns is usually quite subjective. The size of columns are likely based on the architect's constraints and quite naturally the structural engineer tends to apply the same design to the columns sharing the same geometry. As a result the structure end up with columns sharing the same design but being very differently loaded. 
+Finding the most constraining load in a group of columns can be a tricky task. The load applied on a column is commonly defined by 3 forces: one axial load and two moments. How do you then define the "worst load"? Is it the one with the highest axial load ? The one with the highest moment ? The correct answer is probably a mix of both since the capacity of the column described by the 3D interaction diagram is characterized by non-linear interactions between the 3 forces.
+
+When trying to optimise column designs of a structure, the question of how many different designs are acceptable is key. The more designs we accept, the better the global design is but the more complex the construction stage becomes. A balance between optimisation and constructibility constraints needs to be found.
+
+### Clustering columns based on their load
+ACE provides a "batch optimisation" tool that solves the issues mentioned above. The idea used here is simple: columns should not be grouped based on their position or geometry but on the load they are taking. Since the load is driving the design of column it seems quite natural to use this criteria to classify columns.
+
+Through the use of widely used clustering techniques, columns are gathered into a set of groups. Each group is represented by a new column whose loads are the union of all the loads of the columns in the group. Each cluster's column is optimised using the same algorithm presented before - see "Single design optimisation" section - and its design is then applied to all the columns forming the group. By controlling the number of clusters you want to form, you set the balance between optimisation and constructibility.
+
+Two optimsiation solutions are offered:
+1. A **local optimisation**: this solution keeps the column geometries unchanged and only plays with the rebar design and concrete grade. Columns are firstly grouped by column size and clusters are then formed within each column size group. You therefore end up with a total number of clusters that is (number of column size group)x(number of clusters). Since column geometries are often dictated by the architect's constraints, this solution enables to optimise your design without having to make the architect angry.
+2. **A global optimisation**: this solution doesn't assume any initial grouping and forms the clusters from the total set of columns. Your total number of clusters is therefore equal to the number of clusters you have inputed. This option will reach more optimised design that the first one - for an equal total number of clusters - since the column geometries are parameters of the optimisation process. It can however result with columns sharing the same design scattered in the structure. It can be an interesting solution if carried out early in the design process with column sizes based on the load distribution in the structure.
+
+### An example !
+There is nothing better than an example, so here is one! In the following example, the building has 1242 columns with 13 different cross sections. We are going to proceed to a local optimisation: cross sections will remain unchanged but rebar design and concrete grade are parameters of the optimsiation.
+
+![BatchOpti1](https://github.com/MagmaWorks/ACE/blob/develop/Wiki%20resources/BatchOpti1.png)
+
+After clicking on the "Batch optimisation" button - the big blue brain with a star - the following window should open:
+
+![BatchOpti2](https://github.com/MagmaWorks/ACE/blob/develop/Wiki%20resources/BatchOpti2.png)
+
+The left panel contains all the parameters for the optimisation. The "Optimisation parameters" section contains the parameters defining the **simulated annealing** algorithm already mentioned in the "Single design optimisation" section. We have here selected "Local clustering (keep existing column sizes)". The number of clusters is left to 2.
+
+The first 3D view displays the load clusters in a 3D space defined by the axis N-Mx-My. The axis are actually normalised to the max values observed so it more precisely N/Nmax, Mx/Mxmax and My/Mymax. The clusters are created by using the K-Means method which is a method widely used in machine learning for example. Other methods are available but the K-Means method has proven to the most satisfying one in terms of the clusters obtained. Each column size group is defined by a colour on the display and each cluster of each group is defined by a variation of its colour. Given that we have 13 size groups and we set the parameter "Number of clusters" to 2, it results in 26 different groups.
+
+The top right panel displays the columns grouped by column size - 13 groups. The bottom right panel displays all the clusters created - 26 groups.
+
+Once the parameters are defined, we hit the start button!
+
+During the optimisation process the window will look like the picture shown below. The cluster columns will be optimised one by one, the one being currently optimised being highlighted on the bottom right panel. Finding the best design for a set of loads consists in fitting the smallest interaction diagram around those loads. During the optimisation the interaction diagram is therefore changing and shrinking as the algorithm finds more optimsed designs.
+
+![BatchOpti3](https://github.com/MagmaWorks/ACE/blob/develop/Wiki%20resources/BatchOpti3.png)
+
+After the optimisation is done, you can apply the optimised designs to the associated columns and/or add the cluster columns as new columns in your column lists. This will enable you to deal directly with 26 columns if you want to tweak the optimised designs instead of dealing with 1242 different columns.
+
+### Report
+You might want to export a summary of all the column designs. To do so you can hit the "Excel" button. This will create a workbook composed of 3 spreadsheets:
+1. the design parameters of each single column - 1242 lines in the example above
+2. the design parameters of the cluster columns and the list of the columns they contains - 26 lines in the above example
+3. the 3D position of every column
+
+
